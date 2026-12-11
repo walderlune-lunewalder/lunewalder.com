@@ -727,6 +727,33 @@
     display: none;
   }
 }
+    .logo-controls > label {
+  margin-right: 24px;
+}
+    /* Minder ruimte tussen intro en logo's */
+.hero {
+  padding-bottom: 32px;
+}
+
+.logo-strip {
+  padding-top: 0;
+}
+
+/* De logobalk begint stilstaand */
+.logo-strip .logo-track {
+  animation-play-state: paused;
+}
+
+/* Bewegen na scrollen, wanneer de balk zichtbaar is */
+.logo-strip.is-moving .logo-track {
+  animation-play-state: running;
+}
+
+/* De pauzeknop en pauzeren met de muis blijven werken */
+.logo-strip .logo-pause:checked ~ .logo-window .logo-track,
+.logo-strip .logo-window:hover .logo-track {
+  animation-play-state: paused;
+}
   </style>
 </head>
 
@@ -789,7 +816,7 @@ In presentaties, artikelen en white papers vertel ik meer over de verbinding tus
     </section>
 
     <section class="logo-strip" aria-label="Organisaties">
-  <div class="container logo-controls">
+<div class="logo-controls">
     <input
       type="checkbox"
       id="pause-logos"
@@ -1237,5 +1264,47 @@ Vertel me wat je voor ogen hebt. Ik denk graag mee over een passende bijdrage of
       <a href="#introductie">Terug naar boven ↑</a>
     </div>
   </footer>
+  <script>
+  const logoStrip = document.querySelector(".logo-strip");
+
+  if (logoStrip) {
+    let isVisible = false;
+    let hasScrolledDown = false;
+    let previousScrollY = window.scrollY;
+
+    function updateLogoMotion() {
+      logoStrip.classList.toggle(
+        "is-moving",
+        isVisible && hasScrolledDown
+      );
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0].isIntersecting;
+        updateLogoMotion();
+      },
+      { threshold: 0.25 }
+    );
+
+    observer.observe(logoStrip);
+
+    function detectScrollDown() {
+      const currentScrollY = window.scrollY;
+
+      if (currentScrollY > previousScrollY) {
+        hasScrolledDown = true;
+        updateLogoMotion();
+        window.removeEventListener("scroll", detectScrollDown);
+      }
+
+      previousScrollY = currentScrollY;
+    }
+
+    window.addEventListener("scroll", detectScrollDown, {
+      passive: true
+    });
+  }
+</script>
 </body>
 </html>
