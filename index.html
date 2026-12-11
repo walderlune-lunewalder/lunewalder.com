@@ -754,6 +754,36 @@
 .logo-strip .logo-window:hover .logo-track {
   animation-play-state: paused;
 }
+    /* Verwijder het eerdere oranje lijntje boven de diensten */
+.service {
+  border-top: none;
+  padding-top: 0;
+}
+
+/* Foto met een donkerbruin vlak links en onder */
+.service-photo {
+  flex-shrink: 0;
+  margin: 0 0 32px 16px;
+  background: var(--cream);
+  box-shadow: -16px 16px 0 var(--ink);
+}
+
+.service-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  object-position: center;
+}
+
+@media (max-width: 700px) {
+  .service-photo {
+    margin-left: 10px;
+    margin-bottom: 28px;
+    box-shadow: -10px 10px 0 var(--ink);
+  }
+}
   </style>
 </head>
 
@@ -897,6 +927,13 @@ In presentaties, artikelen en white papers vertel ik meer over de verbinding tus
 
         <div class="services">
           <article class="service">
+            <div class="service-photo">
+  <img
+    src="lune-spreekt.jpg"
+    alt="Lune Walder geeft een presentatie over natuur en gezondheid"
+    loading="lazy"
+  >
+</div>
             <span class="service-number" aria-hidden="true">
               01 / NATUUR &amp; GEZONDHEID
             </span>
@@ -945,6 +982,13 @@ In presentaties, artikelen en white papers vertel ik meer over de verbinding tus
             <span class="service-number" aria-hidden="true">
               02 / NATUUR &amp; FINANCIERING
             </span>
+            <div class="service-photo">
+  <img
+    src="dienst-natuurfinanciering.jpg"
+    alt="Een waterrijk landschap met bomen en oevervegetatie"
+    loading="lazy"
+  >
+</div>
 
             <h3>Financiering voor natuurprojecten</h3>
 
@@ -1017,7 +1061,7 @@ In presentaties, artikelen en white papers vertel ik meer over de verbinding tus
     <div>
       <figure class="speaker-photo">
         <img
-          src="lune-spreekt.jpg"
+          src="Lune walder website (2).png"
           alt="Lune Walder tijdens een presentatie"
           width="1200"
           height="800"
