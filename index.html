@@ -621,6 +621,112 @@
 .publication-body {
   padding: 26px;
 }
+    /* Logobalk onder de introductie */
+.logo-strip {
+  padding: 28px 0 48px;
+  background: #fff;
+}
+
+.logo-controls {
+  text-align: right;
+}
+
+.logo-pause {
+  accent-color: var(--orange);
+  vertical-align: middle;
+}
+
+.logo-controls label {
+  margin-left: 5px;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Alleen de balk zelf mag buiten beeld doorlopen */
+.logo-window {
+  overflow: hidden;
+  margin-top: 24px;
+  text-align: left;
+}
+
+.logo-track {
+  display: flex;
+  width: max-content;
+  animation: logos-right 45s linear infinite;
+}
+
+.logo-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: space-around;
+  gap: 48px;
+  min-width: 100vw;
+  margin: 0;
+  padding: 0 48px 0 0;
+  list-style: none;
+}
+
+.logo-group li {
+  flex: 0 0 160px;
+}
+
+.logo-group img {
+  display: block;
+  width: 160px;
+  height: 72px;
+  object-fit: contain;
+}
+
+/* Langzaam van links naar rechts */
+@keyframes logos-right {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+
+/* Pauzeren via het selectievakje of met de muis */
+.logo-pause:checked ~ .logo-window .logo-track,
+.logo-window:hover .logo-track {
+  animation-play-state: paused;
+}
+
+@media (max-width: 700px) {
+  .logo-group {
+    gap: 30px;
+    padding-right: 30px;
+  }
+
+  .logo-group li {
+    flex-basis: 120px;
+  }
+
+  .logo-group img {
+    width: 120px;
+    height: 58px;
+  }
+}
+
+/* Geen beweging voor bezoekers die dat hebben ingesteld */
+@media (prefers-reduced-motion: reduce) {
+  .logo-track {
+    animation: none;
+    width: 100%;
+  }
+
+  .logo-group {
+    min-width: 0;
+    width: 100%;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 0;
+  }
+
+  .logo-group[aria-hidden="true"],
+  .logo-pause,
+  .logo-controls label {
+    display: none;
+  }
+}
   </style>
 </head>
 
@@ -681,6 +787,71 @@ In presentaties, artikelen en white papers vertel ik meer over de verbinding tus
         </div>
       </div>
     </section>
+
+    <section class="logo-strip" aria-label="Organisaties">
+  <div class="container logo-controls">
+    <input
+      type="checkbox"
+      id="pause-logos"
+      class="logo-pause"
+    >
+    <label for="pause-logos">Beweging pauzeren</label>
+
+    <div class="logo-window">
+      <div class="logo-track">
+
+        <!-- Originele reeks -->
+        <ul class="logo-group">
+          <li>
+            <img src="logo-cfp.png"
+              alt="CFP Green Buildings" loading="lazy">
+          </li>
+          <li>
+            <img src="logo-scholencongres.png"
+              alt="Duurzame en Gezonde Scholen Congres" loading="lazy">
+          </li>
+          <li>
+            <img src="logo-klimaatexpo.jpg"
+              alt="Nationale Klimaat Expo" loading="lazy">
+          </li>
+          <li>
+            <img src="logo-artis.png"
+              alt="ARTIS" loading="lazy">
+          </li>
+          <li>
+            <img src="logo-woz.png"
+              alt="WOZ Congres" loading="lazy">
+          </li>
+          <li>
+            <img src="logo-gezonde-buurten.png"
+              alt="Gezonde Buurten" loading="lazy">
+          </li>
+          <li>
+            <img src="logo-now.png"
+              alt="Now New Next" loading="lazy">
+          </li>
+          <li>
+            <img src="logo-acquire.png"
+              alt="Acquire" loading="lazy">
+          </li>
+        </ul>
+
+        <!-- Herhaling voor een doorlopende beweging -->
+        <ul class="logo-group" aria-hidden="true">
+          <li><img src="logo-cfp.png" alt="" loading="lazy"></li>
+          <li><img src="logo-scholencongres.png" alt="" loading="lazy"></li>
+          <li><img src="logo-klimaatexpo.jpg" alt="" loading="lazy"></li>
+          <li><img src="logo-artis.png" alt="" loading="lazy"></li>
+          <li><img src="logo-woz.png" alt="" loading="lazy"></li>
+          <li><img src="logo-gezonde-buurten.png" alt="" loading="lazy"></li>
+          <li><img src="logo-now.png" alt="" loading="lazy"></li>
+          <li><img src="logo-acquire.png" alt="" loading="lazy"></li>
+        </ul>
+
+      </div>
+    </div>
+  </div>
+</section>
 
     <section class="section section-cream" id="aanbod"
       aria-labelledby="aanbod-title">
